@@ -6,8 +6,8 @@
     --nen: #eff2f7;
     --be-mat: #ffffff;
     --be-mat-phu: #f7f9fc;
-    --vien: #dce3ee;
-    --vien-nhap: #8292a9;
+    --vien: #cad5e5;
+    --vien-nhap: #445c7e;
     --chu: #17233b;
     --chu-phu: #44536b;
     --chu-mo: #59677f;
@@ -21,6 +21,8 @@
     --bong: 0 1px 2px rgba(23, 35, 59, .07);
     --bs-primary: var(--mau-chinh);
     --bs-primary-rgb: 30, 85, 197;
+    --bs-border-color: var(--vien);
+    --bs-border-color-translucent: rgba(23, 35, 59, .26);
     --bs-body-font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -55,6 +57,7 @@ code { color: var(--chu-phu); background: var(--be-mat-phu); padding: 1px 6px; b
 .btn-icon { width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; color: var(--chu-phu); }
 .btn-icon:hover { background: var(--mau-chinh-nhat); color: var(--mau-chinh-dam); text-decoration: none; }
 .form-control, .form-select { border-color: var(--vien-nhap); color: var(--chu); }
+.form-check-input, .input-group-text { border-color: var(--vien-nhap); }
 .form-control:focus, .form-select:focus { border-color: var(--tieu-diem); box-shadow: none; color: var(--chu); }
 .form-check-input:checked { background-color: var(--mau-chinh); border-color: var(--mau-chinh); }
 .input-validation-error, .input-validation-error:focus { border-color: var(--bs-danger); }
@@ -89,7 +92,7 @@ code { color: var(--chu-phu); background: var(--be-mat-phu); padding: 1px 6px; b
 }
 .sidebar.offcanvas-lg { --bs-offcanvas-bg: var(--sidebar); --bs-offcanvas-width: 260px; }
 
-.sidebar-logo { display: flex; align-items: center; gap: 10px; padding: 18px 14px; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.sidebar-logo { display: flex; align-items: center; gap: 10px; padding: 18px 14px; border-bottom: 1px solid rgba(255, 255, 255, .21); }
 .sidebar-logo strong { display: block; color: #fff; font-size: 1rem; }
 .sidebar-logo small { color: var(--sidebar-chu); font-size: .78rem; }
 .logo-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--mau-chinh); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
@@ -160,8 +163,8 @@ code { color: var(--chu-phu); background: var(--be-mat-phu); padding: 1px 6px; b
 .nhan-lam { background: var(--mau-chinh-nhat); color: var(--mau-chinh-dam); }
 .nhan-tim { background: #efeafa; color: #573989; }
 .nhan-xam { background: #edf0f5; color: var(--chu-phu); }
-.alert-success { border-color: #b5dbc6; }
-.alert-danger { border-color: #ebc1cb; }
+.alert-success { border-color: #9cceb2; }
+.alert-danger { border-color: #e2acb9; }
 
 /* ===== Form ===== */
 .form-label { font-weight: 500; font-size: .9rem; margin-bottom: 4px; }
@@ -191,7 +194,7 @@ code { color: var(--chu-phu); background: var(--be-mat-phu); padding: 1px 6px; b
 .the-nho { display: inline-block; background: #f1f4f9; border-radius: 6px; padding: 2px 8px; margin: 2px 4px 2px 0; }
 
 .ds-gon { list-style: none; padding: 0; margin: 0; }
-.ds-gon li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eef1f5; }
+.ds-gon li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--vien); }
 .ds-gon li:last-child { border-bottom: 0; }
 .ds-gon a { color: var(--chu); }
 .ds-gon small { display: block; color: var(--chu-mo); }
@@ -204,7 +207,7 @@ code { color: var(--chu-phu); background: var(--be-mat-phu); padding: 1px 6px; b
     grid-template-columns: repeat(12, 1fr);
     gap: 2px;
     align-items: end;
-    border-bottom: 1px solid #cfd6e1;
+    border-bottom: 1px solid #b7c2d2;
     background-image: linear-gradient(to top, #eef1f5 1px, transparent 1px);
     background-size: 100% 25%;
 }
@@ -258,7 +261,7 @@ code { color: var(--chu-phu); background: var(--be-mat-phu); padding: 1px 6px; b
     width: 80vw;
     min-height: 80vh;
     min-height: 80dvh;
-    border: 1px solid #aeb9cb;
+    border: 1px solid #95a4bb;
     border-radius: var(--bo-goc);
     overflow: clip;
     box-shadow: 0 18px 44px rgba(23, 35, 59, .22), 0 4px 12px rgba(23, 35, 59, .12);
