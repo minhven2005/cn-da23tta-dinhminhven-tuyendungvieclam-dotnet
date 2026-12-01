@@ -52,6 +52,17 @@ public static class DbSeeder
             new() { TenDoanhNghiep = "Công ty CP Điện lực Tây Đô", MaSoThue = "1800456789", DiaChiTruSo = "88 Trần Hưng Đạo, Ninh Kiều", TinhThanh = "Cần Thơ", NguoiLienHe = "Phạm Quốc Dũng", SoDienThoai = "0292 3811 444", Email = "hr@taydopower.vn" },
             new() { TenDoanhNghiep = "Khách sạn Sông Tiền", MaSoThue = "1200567890", DiaChiTruSo = "5 Lê Lợi, Phường 1", TinhThanh = "Tiền Giang", NguoiLienHe = "Võ Thị Em", SoDienThoai = "0273 3877 555", TinhTrang = TinhTrangHoatDong.TamNgung },
         };
+        for (var i = 0; i < dn.Count; i++)
+        {
+            var doanhNghiep = dn[i];
+            doanhNghiep.MaDN = $"DN-{i + 1:000}";
+            doanhNghiep.NguoiLienHes.Add(new NguoiLienHe
+            {
+                MaNLH = $"NLH-{i + 1:000}",
+                HoTenNLH = doanhNghiep.NguoiLienHe!,
+                LaLienHeChinh = true
+            });
+        }
         db.DoanhNghieps.AddRange(dn);
 
         var nam = DateTime.Today.Year;
@@ -88,7 +99,7 @@ public static class DbSeeder
         params ChiTietTuyenDung[] chiTiets)
         => new()
         {
-            MaHoSo = ma, DoanhNghiep = dn, DotTuyenDung = dot, Nam = ngay.Year, NgayTiepNhan = ngay,
+            MaHoSo = ma, DoanhNghiep = dn, DotTuyenDung = dot.ToString(System.Globalization.CultureInfo.InvariantCulture), Nam = ngay.Year, NgayTiepNhan = ngay,
             HanNopHoSo = ngay.AddDays(30), TrangThai = trangThai, ChiTiets = chiTiets.ToList()
         };
 
@@ -96,7 +107,7 @@ public static class DbSeeder
         List<KienThuc> kienThucs, List<KyNang> kyNangs, List<ChungChi> chungChis)
         => new()
         {
-            NganhNghe = nganh, ViTriTuyenDung = viTri, BangCap = bangCap, SoLuong = soLuong, MucLuong = luong,
+            NganhNghe = nganh, ViTriTuyenDung = viTri, YeuCauBangCaps = [new YeuCauBangCap { BangCap = bangCap, BatBuoc = true }], SoLuong = soLuong, MucLuong = luong,
             KienThucs = kienThucs, KyNangs = kyNangs, ChungChis = chungChis
         };
 }

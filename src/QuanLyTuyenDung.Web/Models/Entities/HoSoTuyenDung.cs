@@ -10,7 +10,7 @@ public class HoSoTuyenDung
 
     [Display(Name = "Mã hồ sơ")]
     [Required(ErrorMessage = "Vui lòng nhập mã hồ sơ")]
-    [StringLength(20)]
+    [StringLength(50)]
     public string MaHoSo { get; set; } = string.Empty;
 
     [Display(Name = "Doanh nghiệp")]
@@ -19,15 +19,15 @@ public class HoSoTuyenDung
     public DoanhNghiep? DoanhNghiep { get; set; }
 
     [Display(Name = "Đợt")]
-    [Range(1, 12, ErrorMessage = "Đợt từ 1 đến 12")]
-    public int DotTuyenDung { get; set; } = 1;
+    [Required, StringLength(50)]
+    public string DotTuyenDung { get; set; } = "1";
 
     [Display(Name = "Năm")]
     [Range(2000, 2100, ErrorMessage = "Năm không hợp lệ")]
     public int Nam { get; set; } = DateTime.Now.Year;
 
     [Display(Name = "Ngày tiếp nhận")]
-    [DataType(DataType.Date)]
+    [DataType(DataType.DateTime)]
     public DateTime NgayTiepNhan { get; set; } = DateTime.Today;
 
     [Display(Name = "Hạn nộp hồ sơ")]
@@ -38,8 +38,11 @@ public class HoSoTuyenDung
     public TrangThaiHoSo TrangThai { get; set; } = TrangThaiHoSo.MoiTiepNhan;
 
     [Display(Name = "Ghi chú")]
-    [StringLength(1000)]
+    [StringLength(300)]
     public string? GhiChu { get; set; }
 
     public ICollection<ChiTietTuyenDung> ChiTiets { get; set; } = new List<ChiTietTuyenDung>();
+
+    [StringLength(200)] public string? TieuDeHS { get; set; }
+    public DateTime? NgayDuyet { get; set; }
 }

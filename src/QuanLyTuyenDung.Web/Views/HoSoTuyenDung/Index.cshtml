@@ -4,14 +4,15 @@
     ViewData["MoTa"] = "Hồ sơ doanh nghiệp gửi theo từng đợt tuyển dụng trong năm";
     var dsNam = ViewBag.DsNam as List<int> ?? [];
     var nam = ViewData["Nam"] as int?;
-    var dot = ViewData["Dot"] as int?;
+    var dot = ViewData["Dot"] as string;
+    var dsDot = ViewBag.DsDot as List<string> ?? [];
     var trangThai = ViewData["TrangThai"] as TrangThaiHoSo?;
 }
 
 <div class="the">
     <form method="get" class="bo-loc">
         <div class="tim-kiem flex-grow-1">
-            <i class="bi bi-search"></i>
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
             <input type="search" name="tuKhoa" value="@ViewData["TuKhoa"]" class="form-control" placeholder="Mã hồ sơ, doanh nghiệp, ngành, vị trí..." />
         </div>
         <select name="doanhNghiepId" class="form-select w-auto" asp-items="ViewBag.DsDoanhNghiep">
@@ -26,9 +27,9 @@
         </select>
         <select name="dot" class="form-select w-auto">
             <option value="">Mọi đợt</option>
-            @for (var d = 1; d <= 4; d++)
+            @foreach (var d in dsDot)
             {
-                <option value="@d" selected="@(d == dot)">Đợt @d</option>
+                <option value="@d" selected="@(d == dot)">@d</option>
             }
         </select>
         <select name="trangThai" class="form-select w-auto" asp-items="Html.GetEnumSelectList<TrangThaiHoSo>()
@@ -36,7 +37,7 @@
             <option value="">Mọi trạng thái</option>
         </select>
         <button type="submit" class="btn btn-outline-primary">Lọc</button>
-        <a asp-action="Create" class="btn btn-primary ms-lg-auto"><i class="bi bi-folder-plus me-1"></i>Tiếp nhận hồ sơ</a>
+        <a asp-action="Create" class="btn btn-primary ms-lg-auto"><i class="fa-solid fa-folder-plus me-1" aria-hidden="true"></i>Tiếp nhận hồ sơ</a>
     </form>
 
     <div class="table-responsive">
@@ -67,11 +68,11 @@
                         <td class="text-center">@h.ChiTiets.Sum(c => c.SoLuong)</td>
                         <td><span class="@BadgeHelper.Css(h.TrangThai)">@h.TrangThai.TenHienThi()</span></td>
                         <td class="text-end text-nowrap">
-                            <a asp-action="Details" asp-route-id="@h.Id" class="btn btn-icon" title="Chi tiết"><i class="bi bi-eye"></i></a>
-                            <a asp-action="Edit" asp-route-id="@h.Id" class="btn btn-icon" title="Sửa"><i class="bi bi-pencil"></i></a>
+                            <a asp-action="Details" asp-route-id="@h.Id" class="btn btn-icon" title="Chi tiết" aria-label="Chi tiết"><i class="fa-solid fa-eye" aria-hidden="true"></i></a>
+                            <a asp-action="Edit" asp-route-id="@h.Id" class="btn btn-icon" title="Sửa" aria-label="Sửa"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>
                             <form asp-action="Delete" asp-route-id="@h.Id" method="post" class="d-inline"
                                   data-xac-nhan="Xóa hồ sơ @h.MaHoSo và toàn bộ vị trí tuyển dụng trong hồ sơ?">
-                                <button type="submit" class="btn btn-icon text-danger" title="Xóa"><i class="bi bi-trash"></i></button>
+                                <button type="submit" class="btn btn-icon text-danger" title="Xóa" aria-label="Xóa"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
                             </form>
                         </td>
                     </tr>

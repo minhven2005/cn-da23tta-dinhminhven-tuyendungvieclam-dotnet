@@ -8,7 +8,7 @@
     <div class="the-tieude">
         <h2>Thông tin hồ sơ</h2>
         <div class="d-flex gap-2">
-            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm"><i class="bi bi-pencil me-1"></i>Sửa</a>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-pen me-1" aria-hidden="true"></i>Sửa</a>
             <a asp-action="Index" class="btn btn-light btn-sm">Quay lại</a>
         </div>
     </div>
@@ -16,6 +16,8 @@
         <div><span>Doanh nghiệp</span>
             <a asp-controller="DoanhNghiep" asp-action="Details" asp-route-id="@Model.DoanhNghiepId">@Model.DoanhNghiep?.TenDoanhNghiep</a></div>
         <div><span>Đợt tuyển dụng</span>Đợt @Model.DotTuyenDung năm @Model.Nam</div>
+        <div><span>Tiêu đề hồ sơ</span>@(Model.TieuDeHS ?? "—")</div>
+        <div><span>Ngày duyệt</span>@(Model.NgayDuyet?.ToString("dd/MM/yyyy HH:mm") ?? "—")</div>
         <div><span>Ngày tiếp nhận</span>@Model.NgayTiepNhan.ToString("dd/MM/yyyy")</div>
         <div><span>Hạn nộp hồ sơ</span>@(Model.HanNopHoSo?.ToString("dd/MM/yyyy") ?? "—")</div>
         <div><span>Trạng thái</span><span class="@BadgeHelper.Css(Model.TrangThai)">@Model.TrangThai.TenHienThi()</span></div>
@@ -23,14 +25,14 @@
     </div>
     @if (!string.IsNullOrWhiteSpace(Model.GhiChu))
     {
-        <p class="mt-3 mb-0 text-muted"><i class="bi bi-chat-left-text me-1"></i>@Model.GhiChu</p>
+        <p class="mt-3 mb-0 text-muted"><i class="fa-solid fa-comment me-1" aria-hidden="true"></i>@Model.GhiChu</p>
     }
 </div>
 
 <div class="the mt-3">
     <div class="the-tieude">
         <h2>Vị trí tuyển dụng và yêu cầu</h2>
-        <a asp-action="ThemViTri" asp-route-hoSoId="@Model.Id" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Thêm vị trí</a>
+        <a asp-action="ThemViTri" asp-route-hoSoId="@Model.Id" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Thêm vị trí</a>
     </div>
 
     @if (Model.ChiTiets.Count == 0)
@@ -48,17 +50,32 @@
                         <div class="text-muted small">@ct.NganhNghe?.Ten</div>
                     </div>
                     <div class="text-nowrap">
-                        <a asp-action="SuaViTri" asp-route-id="@ct.Id" class="btn btn-icon" title="Sửa"><i class="bi bi-pencil"></i></a>
+                        <a asp-action="SuaViTri" asp-route-id="@ct.Id" class="btn btn-icon" title="Sửa" aria-label="Sửa"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>
+                        <a asp-controller="YeuCauTuyenDung" asp-action="Edit" asp-route-id="@ct.Id" class="btn btn-outline-primary btn-sm">Yêu cầu</a>
                         <form asp-action="XoaViTri" asp-route-id="@ct.Id" method="post" class="d-inline" data-xac-nhan="Xóa vị trí này khỏi hồ sơ?">
-                            <button type="submit" class="btn btn-icon text-danger" title="Xóa"><i class="bi bi-trash"></i></button>
+                            <button type="submit" class="btn btn-icon text-danger" title="Xóa" aria-label="Xóa"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
                         </form>
                     </div>
                 </div>
                 <div class="vi-tri-chi-so">
-                    <span><i class="bi bi-people"></i>@ct.SoLuong người</span>
-                    <span><i class="bi bi-cash-coin"></i>@(ct.MucLuong ?? "Thỏa thuận")</span>
-                    <span><i class="bi bi-mortarboard"></i>@(ct.BangCap?.Ten ?? "Không yêu cầu")</span>
+                    <span><i class="fa-solid fa-users" aria-hidden="true"></i>@ct.SoLuong người</span>
+                    <span><i class="fa-solid fa-coins" aria-hidden="true"></i>@(ct.MucLuongTu.HasValue || ct.MucLuongDen.HasValue ? $"Từ {ct.MucLuongTu:N0} đến {ct.MucLuongDen:N0}" : ct.MucLuong ?? "Thỏa thuận")</span>
+                    <span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>@(ct.YeuCauBangCaps.Count == 0 ? "Không yêu cầu" : string.Join(", ", ct.YeuCauBangCaps.Select(x => x.BangCap?.Ten)))</span>
                 </div>
+                <div class="d-flex flex-wrap gap-3 small mb-2">
+                    <span>Mã chi tiết @ct.MaCT</span>
+                    <span>Hạn nộp @(ct.HanNop?.ToString("dd/MM/yyyy HH:mm") ?? "—")</span>
+                    <span>Hình thức @(ct.HinhThucLamViec ?? "—")</span>
+                    <span>Trạng thái @(ct.TrangThai ?? "—")</span>
+                    @if (ct.KinhNghiemToiThieu is int kinhNghiem)
+                    {
+                        <span>Kinh nghiệm tối thiểu @kinhNghiem năm</span>
+                    }
+                </div>
+                @if (!string.IsNullOrWhiteSpace(ct.QuyenLoi))
+                {
+                    <p class="small mb-2"><strong>Quyền lợi</strong> @ct.QuyenLoi</p>
+                }
                 @if (!string.IsNullOrWhiteSpace(ct.MoTaCongViec))
                 {
                     <p class="small mb-2">@ct.MoTaCongViec</p>

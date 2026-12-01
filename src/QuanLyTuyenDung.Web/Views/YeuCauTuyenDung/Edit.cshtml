@@ -1,0 +1,94 @@
+@model YeuCauTuyenDungViewModel
+@{
+    ViewData["Title"] = "Yêu cầu tuyển dụng";
+}
+<div class="the the-form">
+    <form asp-action="Edit" asp-route-id="@Model.ChiTietId" method="post">
+        <input asp-for="ChiTietId" type="hidden" />
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <fieldset class="mb-3">
+            <legend class="h5">Bằng cấp</legend>
+            @for (var i = 0; i < Model.BangCap.Count; i++)
+            {
+                <div class="row g-2 border-bottom pb-2 mb-2 align-items-end">
+                    <input asp-for="BangCap[i].Id" type="hidden" />
+                    <div class="col-md-3">
+                        <label><input asp-for="BangCap[i].DaChon" /> @Model.BangCap[i].Ten</label>
+                    </div>
+                    <div class="col-md-2">
+                        <label><input asp-for="BangCap[i].BatBuoc" /> Bắt buộc</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="BangCap[i].ChuyenNganhYeuCau" class="form-label">Chuyên ngành yêu cầu</label>
+                        <input asp-for="BangCap[i].ChuyenNganhYeuCau" type="text" class="form-control" />
+                    </div>
+                </div>
+            }
+        </fieldset>
+        <fieldset class="mb-3">
+            <legend class="h5">Chứng chỉ</legend>
+            @for (var i = 0; i < Model.ChungChi.Count; i++)
+            {
+                <div class="row g-2 border-bottom pb-2 mb-2 align-items-end">
+                    <input asp-for="ChungChi[i].Id" type="hidden" />
+                    <div class="col-md-3">
+                        <label><input asp-for="ChungChi[i].DaChon" /> @Model.ChungChi[i].Ten</label>
+                    </div>
+                    <div class="col-md-2">
+                        <label><input asp-for="ChungChi[i].BatBuoc" /> Bắt buộc</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="ChungChi[i].DiemToiThieu" class="form-label">Điểm tối thiểu</label>
+                        <input asp-for="ChungChi[i].DiemToiThieu" type="text" class="form-control" />
+                    </div>
+                </div>
+            }
+        </fieldset>
+        <fieldset class="mb-3">
+            <legend class="h5">Kỹ năng</legend>
+            @for (var i = 0; i < Model.KyNang.Count; i++)
+            {
+                <div class="row g-2 border-bottom pb-2 mb-2 align-items-end">
+                    <input asp-for="KyNang[i].Id" type="hidden" />
+                    <div class="col-md-3">
+                        <label><input asp-for="KyNang[i].DaChon" /> @Model.KyNang[i].Ten</label>
+                    </div>
+                    <div class="col-md-2">
+                        <label><input asp-for="KyNang[i].BatBuoc" /> Bắt buộc</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="KyNang[i].MucDoThanhThao" class="form-label">Mức độ thành thạo</label>
+                        <input asp-for="KyNang[i].MucDoThanhThao" type="text" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="KyNang[i].SoNamKinhNghiem" class="form-label">Số năm kinh nghiệm</label>
+                        <input asp-for="KyNang[i].SoNamKinhNghiem" type="number" class="form-control" />
+                    </div>
+                </div>
+            }
+        </fieldset>
+        <fieldset class="mb-3">
+            <legend class="h5">Kiến thức</legend>
+            @for (var i = 0; i < Model.KienThuc.Count; i++)
+            {
+                <div class="row g-2 border-bottom pb-2 mb-2 align-items-end">
+                    <input asp-for="KienThuc[i].Id" type="hidden" />
+                    <div class="col-md-3">
+                        <label><input asp-for="KienThuc[i].DaChon" /> @Model.KienThuc[i].Ten</label>
+                    </div>
+                    <div class="col-md-2">
+                        <label><input asp-for="KienThuc[i].BatBuoc" /> Bắt buộc</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="KienThuc[i].MucDoYeuCau" class="form-label">Mức độ yêu cầu</label>
+                        <input asp-for="KienThuc[i].MucDoYeuCau" type="text" class="form-control" />
+                    </div>
+                </div>
+            }
+        </fieldset>
+        <div class="nut-form">
+            <a asp-controller="HoSoTuyenDung" asp-action="Details" asp-route-id="@Model.HoSoId" class="btn btn-light">Hủy</a>
+            <button type="submit" class="btn btn-primary">Lưu yêu cầu</button>
+        </div>
+    </form>
+</div>

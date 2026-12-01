@@ -36,6 +36,11 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     await db.Database.EnsureCreatedAsync();
+    var schemaReady = await db.Database.SqlQueryRaw<int>(
+        "SELECT CASE WHEN COL_LENGTH(N'dbo.DoanhNghieps', N'MaDN') IS NULL THEN 0 ELSE 1 END AS [Value]")
+        .SingleAsync();
+    if (schemaReady == 0)
+        throw new InvalidOperationException("Cơ sở dữ liệu cũ cần được nâng cấp bằng sql/CapNhatERD.sql.");
     await DbSeeder.SeedAsync(db);
 }
 

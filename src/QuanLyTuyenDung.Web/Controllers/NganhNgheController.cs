@@ -7,5 +7,5 @@ namespace QuanLyTuyenDung.Web.Controllers;
 public class NganhNgheController(AppDbContext db) : DanhMucController<NganhNghe>(db)
 {
     protected override string TieuDe => "Ngành nghề tuyển dụng";
-    protected override string BieuTuong => "bi-diagram-3";
+    protected override string BieuTuong => "fa-sitemap";
 }

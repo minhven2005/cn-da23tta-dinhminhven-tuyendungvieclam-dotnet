@@ -17,7 +17,7 @@ Hệ thống kiểm tra mã số thuế trùng, chặn xóa doanh nghiệp đã 
 | Thành phần | Công nghệ |
 | --- | --- |
 | Ứng dụng | C#, .NET 9, ASP.NET Core MVC |
-| Giao diện | Razor, Bootstrap, Bootstrap Icons, CSS và JavaScript |
+| Giao diện | Razor, Bootstrap, Font Awesome Free, CSS và JavaScript |
 | Truy cập dữ liệu | Entity Framework Core 9, LINQ, SQL Server |
 | Xác thực | Cookie xác thực ASP.NET Core và mật khẩu được băm |
 | Sắp xếp và tìm kiếm | Quick Sort cho danh sách doanh nghiệp, tìm kiếm nhị phân khi tra chính xác theo mã số thuế |

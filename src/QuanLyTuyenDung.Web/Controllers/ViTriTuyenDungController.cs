@@ -7,5 +7,5 @@ namespace QuanLyTuyenDung.Web.Controllers;
 public class ViTriTuyenDungController(AppDbContext db) : DanhMucController<ViTriTuyenDung>(db)
 {
     protected override string TieuDe => "Vị trí tuyển dụng";
-    protected override string BieuTuong => "bi-person-badge";
+    protected override string BieuTuong => "fa-id-badge";
 }

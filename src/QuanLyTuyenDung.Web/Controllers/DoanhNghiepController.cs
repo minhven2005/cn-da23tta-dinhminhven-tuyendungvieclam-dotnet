@@ -16,7 +16,8 @@ public class DoanhNghiepController(AppDbContext db) : Controller
         {
             tuKhoa = tuKhoa.Trim();
             query = query.Where(d => d.TenDoanhNghiep.Contains(tuKhoa) || d.TinhThanh!.Contains(tuKhoa)
-                                     || d.NguoiLienHe!.Contains(tuKhoa));
+                                     || d.NguoiLienHe!.Contains(tuKhoa) || d.NguoiLienHes.Any(x => x.HoTenNLH.Contains(tuKhoa))
+                                     || d.XaPhuong!.Ten.Contains(tuKhoa) || d.XaPhuong!.TinhThanh!.Ten.Contains(tuKhoa));
         }
         if (tinhTrang.HasValue)
             query = query.Where(d => d.TinhTrang == tinhTrang);
@@ -51,19 +52,30 @@ public class DoanhNghiepController(AppDbContext db) : Controller
     public async Task<IActionResult> Details(int id)
     {
         var dn = await db.DoanhNghieps
+            .Include(d => d.NguoiLienHes)
+            .Include(d => d.LoaiHinh)
+            .Include(d => d.XaPhuong).ThenInclude(x => x!.TinhThanh)
             .Include(d => d.HoSoTuyenDungs).ThenInclude(h => h.ChiTiets)
             .AsNoTracking()
             .FirstOrDefaultAsync(d => d.Id == id);
         return dn is null ? NotFound() : View(dn);
     }
 
-    public IActionResult Create() => View("Form", new DoanhNghiep());
+    public async Task<IActionResult> Create()
+    {
+        await NapDanhMuc();
+        return View("Form", new DoanhNghiep());
+    }
 
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(DoanhNghiep model)
     {
         await KiemTraTrungMaSoThue(model);
-        if (!ModelState.IsValid) return View("Form", model);
+        if (!ModelState.IsValid)
+        {
+            await NapDanhMuc();
+            return View("Form", model);
+        }
 
         model.NgayTao = DateTime.Now;
         db.DoanhNghieps.Add(model);
@@ -75,6 +87,7 @@ public class DoanhNghiepController(AppDbContext db) : Controller
     public async Task<IActionResult> Edit(int id)
     {
         var dn = await db.DoanhNghieps.FindAsync(id);
+        await NapDanhMuc();
         return dn is null ? NotFound() : View("Form", dn);
     }
 
@@ -84,7 +97,11 @@ public class DoanhNghiepController(AppDbContext db) : Controller
         if (id != model.Id) return BadRequest();
 
         await KiemTraTrungMaSoThue(model);
-        if (!ModelState.IsValid) return View("Form", model);
+        if (!ModelState.IsValid)
+        {
+            await NapDanhMuc();
+            return View("Form", model);
+        }
 
         db.Entry(model).State = EntityState.Modified;
         db.Entry(model).Property(d => d.NgayTao).IsModified = false;
@@ -112,8 +129,23 @@ public class DoanhNghiepController(AppDbContext db) : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    private async Task NapDanhMuc()
+    {
+        ViewBag.LoaiHinh = new Microsoft.AspNetCore.Mvc.Rendering.SelectList(
+            await db.LoaiHinhs.OrderBy(x => x.Ten).ToListAsync(), "Id", "Ten");
+        ViewBag.XaPhuong = new Microsoft.AspNetCore.Mvc.Rendering.SelectList(
+            await db.XaPhuongs.OrderBy(x => x.TinhThanh!.Ten).ThenBy(x => x.Ten)
+                .Select(x => new { x.Id, Ten = x.Ten + " - " + x.TinhThanh!.Ten }).ToListAsync(), "Id", "Ten");
+    }
+
     private async Task KiemTraTrungMaSoThue(DoanhNghiep model)
     {
+        if (model.MaDN is not null && await db.DoanhNghieps.AnyAsync(d => d.Id != model.Id && d.MaDN == model.MaDN))
+            ModelState.AddModelError(nameof(model.MaDN), "Mã doanh nghiệp đã tồn tại.");
+        if (model.LoaiHinhId is int loai && !await db.LoaiHinhs.AnyAsync(x => x.Id == loai))
+            ModelState.AddModelError(nameof(model.LoaiHinhId), "Loại hình không hợp lệ.");
+        if (model.XaPhuongId is int xa && !await db.XaPhuongs.AnyAsync(x => x.Id == xa))
+            ModelState.AddModelError(nameof(model.XaPhuongId), "Xã/phường không hợp lệ.");
         if (await db.DoanhNghieps.AnyAsync(d => d.MaSoThue == model.MaSoThue && d.Id != model.Id))
             ModelState.AddModelError(nameof(DoanhNghiep.MaSoThue), "Mã số thuế đã tồn tại – doanh nghiệp này đã có trong hệ thống.");
     }

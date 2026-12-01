@@ -7,5 +7,5 @@ namespace QuanLyTuyenDung.Web.Controllers;
 public class ChungChiController(AppDbContext db) : DanhMucController<ChungChi>(db)
 {
     protected override string TieuDe => "Chứng chỉ";
-    protected override string BieuTuong => "bi-patch-check";
+    protected override string BieuTuong => "fa-certificate";
 }

@@ -1,0 +1,58 @@
+@model NguoiLienHe
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Thêm người liên hệ" : "Sửa người liên hệ";
+}
+<div class="the the-form">
+    <form asp-action="Luu" method="post">
+        <input asp-for="Id" type="hidden" />
+        <input asp-for="DoanhNghiepId" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="MaNLH" class="form-label">Mã người liên hệ</label>
+                <input asp-for="MaNLH" class="form-control" />
+                <span asp-validation-for="MaNLH" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="HoTenNLH" class="form-label">Họ tên</label>
+                <input asp-for="HoTenNLH" class="form-control" />
+                <span asp-validation-for="HoTenNLH" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="GioiTinh" class="form-label">Giới tính</label>
+                <input asp-for="GioiTinh" class="form-control" />
+                <span asp-validation-for="GioiTinh" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ChucVu" class="form-label">Chức vụ</label>
+                <input asp-for="ChucVu" class="form-control" />
+                <span asp-validation-for="ChucVu" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="PhongBan" class="form-label">Phòng ban</label>
+                <input asp-for="PhongBan" class="form-control" />
+                <span asp-validation-for="PhongBan" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="SDT" class="form-label">Số điện thoại</label>
+                <input asp-for="SDT" class="form-control" />
+                <span asp-validation-for="SDT" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label><input asp-for="LaLienHeChinh" /> Liên hệ chính</label>
+            </div>
+        </div>
+        <div class="nut-form">
+            <a asp-controller="DoanhNghiep" asp-action="Details" asp-route-id="@Model.DoanhNghiepId" class="btn btn-light">Hủy</a>
+            <button type="submit" class="btn btn-primary">Lưu</button>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

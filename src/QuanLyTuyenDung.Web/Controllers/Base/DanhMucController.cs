@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using QuanLyTuyenDung.Web.Data;
 using QuanLyTuyenDung.Web.Models.Entities;
@@ -22,6 +23,10 @@ public abstract class DanhMucController<T>(AppDbContext db) : Controller where T
     {
         ViewData["TieuDe"] = TieuDe;
         ViewData["BieuTuong"] = BieuTuong;
+        if (typeof(T) == typeof(XaPhuong))
+            ViewBag.DanhMucCha = new SelectList(Db.TinhThanhs.OrderBy(x => x.Ten), "Id", "Ten");
+        if (typeof(T) == typeof(ViTriTuyenDung))
+            ViewBag.DanhMucCha = new SelectList(Db.NganhNghes.OrderBy(x => x.Ten), "Id", "Ten");
         base.OnActionExecuting(context);
     }
 
@@ -94,6 +99,10 @@ public abstract class DanhMucController<T>(AppDbContext db) : Controller where T
 
     private async Task KiemTraTrungMa(T item)
     {
+        if (item is XaPhuong xa && !await Db.TinhThanhs.AnyAsync(x => x.Id == xa.TinhThanhId))
+            ModelState.AddModelError(nameof(xa.TinhThanhId), "Vui lòng chọn tỉnh/thành.");
+        if (item is ViTriTuyenDung viTri && !await Db.NganhNghes.AnyAsync(x => x.Id == viTri.NganhNgheId))
+            ModelState.AddModelError(nameof(viTri.NganhNgheId), "Vui lòng chọn ngành nghề.");
         if (await Db.Set<T>().AnyAsync(x => x.Ma == item.Ma && x.Id != item.Id))
             ModelState.AddModelError(nameof(DanhMucBase.Ma), $"Mã \"{item.Ma}\" đã tồn tại.");
     }

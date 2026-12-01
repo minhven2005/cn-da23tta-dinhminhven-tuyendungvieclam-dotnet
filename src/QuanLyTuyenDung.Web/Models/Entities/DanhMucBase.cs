@@ -12,7 +12,7 @@ public abstract class DanhMucBase
 
     [Display(Name = "Mã")]
     [Required(ErrorMessage = "Vui lòng nhập mã")]
-    [StringLength(20, ErrorMessage = "Mã tối đa 20 ký tự")]
+    [StringLength(50, ErrorMessage = "Mã tối đa 50 ký tự")]
     public string Ma { get; set; } = string.Empty;
 
     [Display(Name = "Tên")]
@@ -21,7 +21,7 @@ public abstract class DanhMucBase
     public string Ten { get; set; } = string.Empty;
 
     [Display(Name = "Mô tả")]
-    [StringLength(500)]
+    [StringLength(300)]
     public string? MoTa { get; set; }
 
     [Display(Name = "Đang sử dụng")]

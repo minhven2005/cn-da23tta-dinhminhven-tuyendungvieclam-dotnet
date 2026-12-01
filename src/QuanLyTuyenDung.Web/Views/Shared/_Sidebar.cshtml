@@ -1,41 +1,50 @@
 @{
     var hienTai = ViewContext.RouteData.Values["controller"]?.ToString();
-    string Active(string controller) => string.Equals(hienTai, controller, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+    var mucHienTai = hienTai switch
+    {
+        "NguoiLienHe" => "DoanhNghiep",
+        "YeuCauTuyenDung" => "HoSoTuyenDung",
+        _ => hienTai
+    };
+    bool DangMo(string controller) => string.Equals(mucHienTai, controller, StringComparison.OrdinalIgnoreCase);
 
     var danhMuc = new (string Controller, string Ten, string Icon)[]
     {
-        ("NganhNghe", "Ngành nghề", "bi-diagram-3"),
-        ("ViTriTuyenDung", "Vị trí tuyển dụng", "bi-person-badge"),
-        ("KienThuc", "Kiến thức", "bi-book"),
-        ("KyNang", "Kỹ năng", "bi-lightning"),
-        ("ChungChi", "Chứng chỉ", "bi-patch-check"),
-        ("BangCap", "Bằng cấp", "bi-mortarboard"),
+        ("LoaiHinh", "Loại hình doanh nghiệp", "fa-building"),
+        ("TinhThanh", "Tỉnh/thành", "fa-location-dot"),
+        ("XaPhuong", "Xã/phường", "fa-map-location-dot"),
+        ("NganhNghe", "Ngành nghề", "fa-sitemap"),
+        ("ViTriTuyenDung", "Vị trí tuyển dụng", "fa-id-badge"),
+        ("KienThuc", "Kiến thức", "fa-book"),
+        ("KyNang", "Kỹ năng", "fa-bolt"),
+        ("ChungChi", "Chứng chỉ", "fa-certificate"),
+        ("BangCap", "Bằng cấp", "fa-graduation-cap"),
     };
 }
-<aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar">
+<aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-labelledby="sidebar-tieude">
     <div class="sidebar-logo">
-        <span class="logo-icon"><i class="bi bi-briefcase-fill"></i></span>
+        <span class="logo-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
         <div>
-            <strong>DVVL Tuyển dụng</strong>
+            <strong id="sidebar-tieude">Quản lý tuyển dụng</strong>
             <small>Trung tâm Dịch vụ việc làm</small>
         </div>
-        <button type="button" class="btn-close btn-close-white ms-auto d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Đóng"></button>
+        <button type="button" class="btn-close btn-close-white ms-auto d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Đóng menu"></button>
     </div>
 
-    <nav class="sidebar-menu">
-        <a class="@Active("Home")" asp-controller="Home" asp-action="Index"><i class="bi bi-grid-1x2"></i>Tổng quan</a>
+    <nav class="sidebar-menu" aria-label="Điều hướng chính">
+        <a aria-current="@(DangMo("Home") ? "location" : null)" asp-controller="Home" asp-action="Index"><i class="fa-solid fa-table-columns" aria-hidden="true"></i>Tổng quan</a>
 
         <div class="nhom">Nghiệp vụ</div>
-        <a class="@Active("DoanhNghiep")" asp-controller="DoanhNghiep" asp-action="Index"><i class="bi bi-buildings"></i>Doanh nghiệp</a>
-        <a class="@Active("HoSoTuyenDung")" asp-controller="HoSoTuyenDung" asp-action="Index"><i class="bi bi-folder2-open"></i>Hồ sơ tuyển dụng</a>
+        <a aria-current="@(DangMo("DoanhNghiep") ? "location" : null)" asp-controller="DoanhNghiep" asp-action="Index"><i class="fa-solid fa-building" aria-hidden="true"></i>Doanh nghiệp</a>
+        <a aria-current="@(DangMo("HoSoTuyenDung") ? "location" : null)" asp-controller="HoSoTuyenDung" asp-action="Index"><i class="fa-solid fa-folder-open" aria-hidden="true"></i>Hồ sơ tuyển dụng</a>
 
         <div class="nhom">Danh mục</div>
         @foreach (var dm in danhMuc)
         {
-            <a class="@Active(dm.Controller)" asp-controller="@dm.Controller" asp-action="Index"><i class="bi @dm.Icon"></i>@dm.Ten</a>
+            <a aria-current="@(DangMo(dm.Controller) ? "location" : null)" asp-controller="@dm.Controller" asp-action="Index"><i class="fa-solid @dm.Icon" aria-hidden="true"></i>@dm.Ten</a>
         }
 
         <div class="nhom">Báo cáo</div>
-        <a class="@Active("ThongKe")" asp-controller="ThongKe" asp-action="Index"><i class="bi bi-bar-chart-line"></i>Thống kê</a>
+        <a aria-current="@(DangMo("ThongKe") ? "location" : null)" asp-controller="ThongKe" asp-action="Index"><i class="fa-solid fa-chart-column" aria-hidden="true"></i>Thống kê</a>
     </nav>
 </aside>

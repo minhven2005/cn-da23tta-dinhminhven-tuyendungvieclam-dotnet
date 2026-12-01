@@ -7,5 +7,5 @@ namespace QuanLyTuyenDung.Web.Controllers;
 public class BangCapController(AppDbContext db) : DanhMucController<BangCap>(db)
 {
     protected override string TieuDe => "Bằng cấp";
-    protected override string BieuTuong => "bi-mortarboard";
+    protected override string BieuTuong => "fa-graduation-cap";
 }

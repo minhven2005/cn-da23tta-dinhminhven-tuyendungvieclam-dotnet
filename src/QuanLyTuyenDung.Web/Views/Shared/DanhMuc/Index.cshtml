@@ -7,10 +7,10 @@
 <div class="the">
     <div class="thanh-cong-cu">
         <form method="get" class="tim-kiem">
-            <i class="bi bi-search"></i>
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
             <input type="search" name="tuKhoa" value="@ViewData["TuKhoa"]" class="form-control" placeholder="Tìm theo mã hoặc tên..." />
         </form>
-        <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Thêm mới</a>
+        <a asp-action="Create" class="btn btn-primary"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Thêm mới</a>
     </div>
 
     <div class="table-responsive">
@@ -42,10 +42,10 @@
                             }
                         </td>
                         <td class="text-end text-nowrap">
-                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-icon" title="Sửa"><i class="bi bi-pencil"></i></a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-icon" title="Sửa" aria-label="Sửa"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>
                             <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"
                                   data-xac-nhan="Xóa &quot;@item.Ten&quot;?">
-                                <button type="submit" class="btn btn-icon text-danger" title="Xóa"><i class="bi bi-trash"></i></button>
+                                <button type="submit" class="btn btn-icon text-danger" title="Xóa" aria-label="Xóa"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
                             </form>
                         </td>
                     </tr>

@@ -62,11 +62,47 @@
             </div>
         </div>
 
+        <div class="mb-3">
+            <label asp-for="MaDN" class="form-label">Mã doanh nghiệp</label>
+            <input asp-for="MaDN" class="form-control"  />
+            <span asp-validation-for="MaDN" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="LoaiHinhId" class="form-label">Loại hình</label>
+            <select asp-for="LoaiHinhId" asp-items="ViewBag.LoaiHinh" class="form-select"><option value="">-- Chọn --</option></select>
+            <span asp-validation-for="LoaiHinhId" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="XaPhuongId" class="form-label">Xã/phường</label>
+            <select asp-for="XaPhuongId" asp-items="ViewBag.XaPhuong" class="form-select"><option value="">-- Chọn --</option></select>
+            <span asp-validation-for="XaPhuongId" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="NguoiDaiDien" class="form-label">Người đại diện</label>
+            <input asp-for="NguoiDaiDien" class="form-control"  />
+            <span asp-validation-for="NguoiDaiDien" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="NgayThanhLap" class="form-label">Ngày thành lập</label>
+            <input asp-for="NgayThanhLap" class="form-control" type="date" />
+            <span asp-validation-for="NgayThanhLap" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="QuyMoNhanSu" class="form-label">Quy mô nhân sự</label>
+            <input asp-for="QuyMoNhanSu" class="form-control"  />
+            <span asp-validation-for="QuyMoNhanSu" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="MoTa" class="form-label">Mô tả</label>
+            <textarea asp-for="MoTa" class="form-control"></textarea>
+            <span asp-validation-for="MoTa" class="text-danger"></span>
+        </div>
+
         <div class="nut-form">
             <a asp-action="Index" class="btn btn-light">Hủy</a>
-            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Lưu</button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check me-1" aria-hidden="true"></i>Lưu</button>
         </div>
-    </form>
+        </form>
 </div>
 
 @section Scripts {

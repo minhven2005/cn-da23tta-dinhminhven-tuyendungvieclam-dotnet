@@ -12,7 +12,13 @@
                 <span class="@BadgeHelper.Css(Model.TinhTrang)">@Model.TinhTrang.TenHienThi()</span>
             </div>
             <dl class="thong-tin">
-                <dt>Trụ sở</dt><dd>@Model.DiaChiTruSo@(string.IsNullOrEmpty(Model.TinhThanh) ? "" : ", " + Model.TinhThanh)</dd>
+                <dt>Mã doanh nghiệp</dt><dd>@(Model.MaDN ?? "—")</dd>
+                <dt>Loại hình</dt><dd>@(Model.LoaiHinh?.Ten ?? "—")</dd>
+                <dt>Trụ sở</dt><dd>@Model.DiaChiTruSo@(Model.XaPhuong is not null ? $", {Model.XaPhuong.Ten}, {Model.XaPhuong.TinhThanh?.Ten}" : string.IsNullOrEmpty(Model.TinhThanh) ? "" : ", " + Model.TinhThanh)</dd>
+                <dt>Người đại diện</dt><dd>@(Model.NguoiDaiDien ?? "—")</dd>
+                <dt>Ngày thành lập</dt><dd>@(Model.NgayThanhLap?.ToString("dd/MM/yyyy") ?? "—")</dd>
+                <dt>Quy mô nhân sự</dt><dd>@(Model.QuyMoNhanSu ?? "—")</dd>
+                <dt>Mô tả</dt><dd>@(Model.MoTa ?? "—")</dd>
                 <dt>Người liên hệ</dt><dd>@(Model.NguoiLienHe ?? "—")</dd>
                 <dt>Điện thoại</dt><dd>@(Model.SoDienThoai ?? "—")</dd>
                 <dt>Email</dt><dd>@(Model.Email ?? "—")</dd>
@@ -20,7 +26,7 @@
                 <dt>Ngày tạo</dt><dd>@Model.NgayTao.ToString("dd/MM/yyyy")</dd>
             </dl>
             <div class="d-flex gap-2">
-                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm"><i class="bi bi-pencil me-1"></i>Sửa</a>
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-pen me-1" aria-hidden="true"></i>Sửa</a>
                 <a asp-action="Index" class="btn btn-light btn-sm">Quay lại</a>
             </div>
         </div>
@@ -33,7 +39,7 @@
                 @if (Model.TinhTrang == TinhTrangHoatDong.DangHoatDong)
                 {
                     <a asp-controller="HoSoTuyenDung" asp-action="Create" asp-route-doanhNghiepId="@Model.Id" class="btn btn-primary btn-sm">
-                        <i class="bi bi-folder-plus me-1"></i>Tiếp nhận hồ sơ
+                        <i class="fa-solid fa-folder-plus me-1" aria-hidden="true"></i>Tiếp nhận hồ sơ
                     </a>
                 }
             </div>
@@ -64,3 +70,22 @@
         </div>
     </div>
 </div>
+
+<section class="the mt-3 p-3">
+    <h2 class="h5">Người liên hệ</h2>
+    <a asp-controller="NguoiLienHe" asp-action="Form" asp-route-doanhNghiepId="@Model.Id" class="btn btn-outline-primary btn-sm">Thêm người liên hệ</a>
+    @foreach (var item in Model.NguoiLienHes.OrderByDescending(x => x.LaLienHeChinh).ThenBy(x => x.HoTenNLH))
+    {
+        <div class="mt-3">
+            <strong>@item.HoTenNLH</strong> @item.ChucVu @item.PhongBan @item.SDT @item.Email
+            @if (item.LaLienHeChinh)
+            {
+                <span>(Liên hệ chính)</span>
+            }
+            <a asp-controller="NguoiLienHe" asp-action="Form" asp-route-doanhNghiepId="@Model.Id" asp-route-id="@item.Id">Sửa</a>
+            <form asp-controller="NguoiLienHe" asp-action="Xoa" asp-route-id="@item.Id" method="post" class="d-inline" data-xac-nhan="Xóa người liên hệ này?">
+                <button type="submit" class="btn btn-link text-danger btn-sm">Xóa</button>
+            </form>
+        </div>
+    }
+</section>

@@ -35,56 +35,58 @@
                 <label asp-for="MucLuong" class="form-label"></label>
                 <input asp-for="MucLuong" class="form-control" placeholder="VD: 10 - 15 triệu" />
             </div>
-            <div class="col-md-4">
-                <label asp-for="BangCapId" class="form-label"></label>
-                <select asp-for="BangCapId" asp-items="Model.DsBangCap" class="form-select">
-                    <option value="">Không yêu cầu</option>
-                </select>
-            </div>
             <div class="col-12">
                 <label asp-for="MoTaCongViec" class="form-label"></label>
                 <textarea asp-for="MoTaCongViec" class="form-control" rows="3"></textarea>
             </div>
         </div>
 
-        <h3 class="nhom-form">Yêu cầu</h3>
-        <div class="row g-3">
-            @{
-                var nhomYeuCau = new[]
-                {
-                    ("Kiến thức", "KienThucIds", Model.DsKienThuc, Model.KienThucIds),
-                    ("Kỹ năng", "KyNangIds", Model.DsKyNang, Model.KyNangIds),
-                    ("Chứng chỉ", "ChungChiIds", Model.DsChungChi, Model.ChungChiIds),
-                };
-            }
-            @foreach (var (ten, truong, ds, daChon) in nhomYeuCau)
-            {
-                <div class="col-md-4">
-                    <div class="hop-chon">
-                        <div class="hop-chon-tieude">@ten</div>
-                        @foreach (var item in ds)
-                        {
-                            var id = $"{truong}_{item.Value}";
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="@truong" value="@item.Value" id="@id"
-                                       checked="@daChon.Contains(int.Parse(item.Value))" />
-                                <label class="form-check-label" for="@id">@item.Text</label>
-                            </div>
-                        }
-                        @if (!ds.Any())
-                        {
-                            <em class="text-muted small">Chưa có danh mục</em>
-                        }
-                    </div>
-                </div>
-            }
+        <div class="mb-3">
+            <label asp-for="MaCT" class="form-label">Mã chi tiết</label>
+            <input asp-for="MaCT" class="form-control"  />
+            <span asp-validation-for="MaCT" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="MucLuongTu" class="form-label">Mức lương từ</label>
+            <input asp-for="MucLuongTu" class="form-control"  />
+            <span asp-validation-for="MucLuongTu" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="MucLuongDen" class="form-label">Mức lương đến</label>
+            <input asp-for="MucLuongDen" class="form-control"  />
+            <span asp-validation-for="MucLuongDen" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="HanNop" class="form-label">Hạn nộp</label>
+            <input asp-for="HanNop" class="form-control" type="datetime-local" />
+            <span asp-validation-for="HanNop" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="HinhThucLamViec" class="form-label">Hình thức làm việc</label>
+            <input asp-for="HinhThucLamViec" class="form-control"  />
+            <span asp-validation-for="HinhThucLamViec" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="KinhNghiemToiThieu" class="form-label">Kinh nghiệm tối thiểu</label>
+            <input asp-for="KinhNghiemToiThieu" class="form-control"  />
+            <span asp-validation-for="KinhNghiemToiThieu" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="QuyenLoi" class="form-label">Quyền lợi</label>
+            <textarea asp-for="QuyenLoi" class="form-control"></textarea>
+            <span asp-validation-for="QuyenLoi" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="TrangThai" class="form-label">Trạng thái</label>
+            <input asp-for="TrangThai" class="form-control"  />
+            <span asp-validation-for="TrangThai" class="text-danger"></span>
         </div>
 
         <div class="nut-form">
             <a asp-action="Details" asp-route-id="@Model.HoSoTuyenDungId" class="btn btn-light">Hủy</a>
-            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Lưu</button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check me-1" aria-hidden="true"></i>Lưu</button>
         </div>
-    </form>
+        </form>
 </div>
 
 @section Scripts {

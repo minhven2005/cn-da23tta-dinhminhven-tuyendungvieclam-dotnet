@@ -32,7 +32,7 @@ public class DoanhNghiep
 
     [Display(Name = "Số điện thoại")]
     [Phone(ErrorMessage = "Số điện thoại không hợp lệ")]
-    [StringLength(20)]
+    [StringLength(15)]
     public string? SoDienThoai { get; set; }
 
     [Display(Name = "Email")]
@@ -51,4 +51,15 @@ public class DoanhNghiep
     public DateTime NgayTao { get; set; } = DateTime.Now;
 
     public ICollection<HoSoTuyenDung> HoSoTuyenDungs { get; set; } = new List<HoSoTuyenDung>();
+
+    [StringLength(100)] public string? MaDN { get; set; }
+    [StringLength(100)] public string? NguoiDaiDien { get; set; }
+    public DateOnly? NgayThanhLap { get; set; }
+    [StringLength(50)] public string? QuyMoNhanSu { get; set; }
+    public string? MoTa { get; set; }
+    public int? LoaiHinhId { get; set; }
+    public LoaiHinh? LoaiHinh { get; set; }
+    public int? XaPhuongId { get; set; }
+    public XaPhuong? XaPhuong { get; set; }
+    public ICollection<NguoiLienHe> NguoiLienHes { get; set; } = [];
 }

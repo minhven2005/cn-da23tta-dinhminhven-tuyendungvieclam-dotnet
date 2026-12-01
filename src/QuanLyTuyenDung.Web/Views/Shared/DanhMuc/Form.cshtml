@@ -24,6 +24,78 @@
                 <label asp-for="MoTa" class="form-label"></label>
                 <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
             </div>
+            @if (Model is TinhThanh itemTinhThanh)
+            {
+                <div class="col-md-6">
+                    <label for="CapHanhChinh" class="form-label">Cấp hành chính</label>
+                    <input id="CapHanhChinh" name="CapHanhChinh" value="@itemTinhThanh.CapHanhChinh" class="form-control" />
+                    @Html.ValidationMessage("CapHanhChinh", null, new { @class = "text-danger" })
+                </div>
+            }
+            @if (Model is XaPhuong itemXaPhuong)
+            {
+                <div class="col-md-6">
+                    <label for="LoaiDonVi" class="form-label">Loại đơn vị</label>
+                    <input id="LoaiDonVi" name="LoaiDonVi" value="@itemXaPhuong.LoaiDonVi" class="form-control" />
+                    @Html.ValidationMessage("LoaiDonVi", null, new { @class = "text-danger" })
+                </div>
+            }
+            @if (Model is ViTriTuyenDung itemViTriTuyenDung)
+            {
+                <div class="col-md-6">
+                    <label for="CapBac" class="form-label">Cấp bậc</label>
+                    <input id="CapBac" name="CapBac" value="@itemViTriTuyenDung.CapBac" class="form-control" />
+                    @Html.ValidationMessage("CapBac", null, new { @class = "text-danger" })
+                </div>
+            }
+            @if (Model is BangCap itemBangCap)
+            {
+                <div class="col-md-6">
+                    <label for="ThuTuCap" class="form-label">Thứ tự cấp</label>
+                    <input id="ThuTuCap" name="ThuTuCap" value="@itemBangCap.ThuTuCap" class="form-control" />
+                    @Html.ValidationMessage("ThuTuCap", null, new { @class = "text-danger" })
+                </div>
+            }
+            @if (Model is ChungChi itemChungChi)
+            {
+                <div class="col-md-6">
+                    <label for="ToChucCap" class="form-label">Tổ chức cấp</label>
+                    <input id="ToChucCap" name="ToChucCap" value="@itemChungChi.ToChucCap" class="form-control" />
+                    @Html.ValidationMessage("ToChucCap", null, new { @class = "text-danger" })
+                </div>
+            }
+            @if (Model is KyNang itemKyNang)
+            {
+                <div class="col-md-6">
+                    <label for="LoaiKyNang" class="form-label">Loại kỹ năng</label>
+                    <input id="LoaiKyNang" name="LoaiKyNang" value="@itemKyNang.LoaiKyNang" class="form-control" />
+                    @Html.ValidationMessage("LoaiKyNang", null, new { @class = "text-danger" })
+                </div>
+            }
+            @if (Model is KienThuc itemKienThuc)
+            {
+                <div class="col-md-6">
+                    <label for="LinhVuc" class="form-label">Lĩnh vực</label>
+                    <input id="LinhVuc" name="LinhVuc" value="@itemKienThuc.LinhVuc" class="form-control" />
+                    @Html.ValidationMessage("LinhVuc", null, new { @class = "text-danger" })
+                </div>
+            }
+            @if (Model is XaPhuong chaXaPhuong)
+            {
+                <div class="col-md-6">
+                    <label for="TinhThanhId" class="form-label">Tỉnh/thành</label>
+                    @Html.DropDownList("TinhThanhId", new Microsoft.AspNetCore.Mvc.Rendering.SelectList((System.Collections.IEnumerable)ViewBag.DanhMucCha, "Value", "Text", chaXaPhuong.TinhThanhId), "-- Chọn --", new { @class = "form-select" })
+                    @Html.ValidationMessage("TinhThanhId", null, new { @class = "text-danger" })
+                </div>
+            }
+            @if (Model is ViTriTuyenDung chaViTriTuyenDung)
+            {
+                <div class="col-md-6">
+                    <label for="NganhNgheId" class="form-label">Ngành nghề</label>
+                    @Html.DropDownList("NganhNgheId", new Microsoft.AspNetCore.Mvc.Rendering.SelectList((System.Collections.IEnumerable)ViewBag.DanhMucCha, "Value", "Text", chaViTriTuyenDung.NganhNgheId), "-- Chọn --", new { @class = "form-select" })
+                    @Html.ValidationMessage("NganhNgheId", null, new { @class = "text-danger" })
+                </div>
+            }
             <div class="col-12">
                 <div class="form-check form-switch">
                     <input asp-for="ConSuDung" class="form-check-input" />
@@ -34,7 +106,7 @@
 
         <div class="nut-form">
             <a asp-action="Index" class="btn btn-light">Hủy</a>
-            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Lưu</button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check me-1" aria-hidden="true"></i>Lưu</button>
         </div>
     </form>
 </div>

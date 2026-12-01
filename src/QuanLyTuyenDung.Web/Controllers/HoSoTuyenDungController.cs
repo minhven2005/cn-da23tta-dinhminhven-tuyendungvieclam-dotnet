@@ -12,7 +12,7 @@ public class HoSoTuyenDungController(AppDbContext db) : Controller
 {
     // ===== Hồ sơ tuyển dụng =====
 
-    public async Task<IActionResult> Index(string? tuKhoa, int? doanhNghiepId, int? nam, int? dot, TrangThaiHoSo? trangThai)
+    public async Task<IActionResult> Index(string? tuKhoa, int? doanhNghiepId, int? nam, string? dot, TrangThaiHoSo? trangThai)
     {
         var query = db.HoSoTuyenDungs
             .Include(h => h.DoanhNghiep)
@@ -22,18 +22,20 @@ public class HoSoTuyenDungController(AppDbContext db) : Controller
         if (!string.IsNullOrWhiteSpace(tuKhoa))
         {
             tuKhoa = tuKhoa.Trim();
-            query = query.Where(h => h.MaHoSo.Contains(tuKhoa) || h.DoanhNghiep!.TenDoanhNghiep.Contains(tuKhoa)
+            query = query.Where(h => h.MaHoSo.Contains(tuKhoa) || h.TieuDeHS!.Contains(tuKhoa) || h.DoanhNghiep!.TenDoanhNghiep.Contains(tuKhoa)
                                      || h.ChiTiets.Any(c => c.ViTriTuyenDung!.Ten.Contains(tuKhoa)
                                                             || c.NganhNghe!.Ten.Contains(tuKhoa)));
         }
         if (doanhNghiepId.HasValue) query = query.Where(h => h.DoanhNghiepId == doanhNghiepId);
         if (nam.HasValue) query = query.Where(h => h.Nam == nam);
-        if (dot.HasValue) query = query.Where(h => h.DotTuyenDung == dot);
+        if (!string.IsNullOrWhiteSpace(dot)) query = query.Where(h => h.DotTuyenDung == dot.Trim());
         if (trangThai.HasValue) query = query.Where(h => h.TrangThai == trangThai);
 
         ViewData["TuKhoa"] = tuKhoa;
         ViewData["Nam"] = nam;
-        ViewData["Dot"] = dot;
+        ViewData["Dot"] = dot?.Trim();
+        ViewBag.DsDot = await db.HoSoTuyenDungs.Select(h => h.DotTuyenDung)
+            .Distinct().OrderBy(d => d).ToListAsync();
         ViewData["TrangThai"] = trangThai;
         ViewBag.DsDoanhNghiep = new SelectList(await db.DoanhNghieps.OrderBy(d => d.TenDoanhNghiep).ToListAsync(),
             nameof(DoanhNghiep.Id), nameof(DoanhNghiep.TenDoanhNghiep), doanhNghiepId);
@@ -48,7 +50,7 @@ public class HoSoTuyenDungController(AppDbContext db) : Controller
             .Include(h => h.DoanhNghiep)
             .Include(h => h.ChiTiets).ThenInclude(c => c.NganhNghe)
             .Include(h => h.ChiTiets).ThenInclude(c => c.ViTriTuyenDung)
-            .Include(h => h.ChiTiets).ThenInclude(c => c.BangCap)
+            .Include(h => h.ChiTiets).ThenInclude(c => c.YeuCauBangCaps).ThenInclude(x => x.BangCap)
             .Include(h => h.ChiTiets).ThenInclude(c => c.KienThucs)
             .Include(h => h.ChiTiets).ThenInclude(c => c.KyNangs)
             .Include(h => h.ChiTiets).ThenInclude(c => c.ChungChis)
@@ -135,18 +137,22 @@ public class HoSoTuyenDungController(AppDbContext db) : Controller
     public async Task<IActionResult> SuaViTri(int id)
     {
         var ct = await db.ChiTietTuyenDungs
-            .Include(c => c.KienThucs).Include(c => c.KyNangs).Include(c => c.ChungChis)
             .FirstOrDefaultAsync(c => c.Id == id);
         if (ct is null) return NotFound();
 
         var vm = new ChiTietTuyenDungFormViewModel
         {
             Id = ct.Id, HoSoTuyenDungId = ct.HoSoTuyenDungId,
-            NganhNgheId = ct.NganhNgheId, ViTriTuyenDungId = ct.ViTriTuyenDungId, BangCapId = ct.BangCapId,
+            NganhNgheId = ct.NganhNgheId, ViTriTuyenDungId = ct.ViTriTuyenDungId,
             SoLuong = ct.SoLuong, MucLuong = ct.MucLuong, MoTaCongViec = ct.MoTaCongViec,
-            KienThucIds = ct.KienThucs.Select(x => x.Id).ToList(),
-            KyNangIds = ct.KyNangs.Select(x => x.Id).ToList(),
-            ChungChiIds = ct.ChungChis.Select(x => x.Id).ToList()
+            MaCT = ct.MaCT,
+            MucLuongTu = ct.MucLuongTu,
+            MucLuongDen = ct.MucLuongDen,
+            HanNop = ct.HanNop,
+            HinhThucLamViec = ct.HinhThucLamViec,
+            KinhNghiemToiThieu = ct.KinhNghiemToiThieu,
+            QuyenLoi = ct.QuyenLoi,
+            TrangThai = ct.TrangThai,
         };
         await NapDuLieuForm(vm);
         return View("ViTriForm", vm);
@@ -155,6 +161,23 @@ public class HoSoTuyenDungController(AppDbContext db) : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> LuuViTri(ChiTietTuyenDungFormViewModel vm)
     {
+        if (!await db.HoSoTuyenDungs.AnyAsync(h => h.Id == vm.HoSoTuyenDungId))
+            return NotFound();
+
+        var viTri = await db.ViTriTuyenDungs.AsNoTracking().FirstOrDefaultAsync(x => x.Id == vm.ViTriTuyenDungId);
+        if (viTri is null)
+            ModelState.AddModelError(nameof(vm.ViTriTuyenDungId), "Vị trí tuyển dụng không hợp lệ.");
+        if (!await db.NganhNghes.AnyAsync(x => x.Id == vm.NganhNgheId))
+            ModelState.AddModelError(nameof(vm.NganhNgheId), "Ngành nghề không hợp lệ.");
+        if (viTri?.NganhNgheId is int nganh && nganh != vm.NganhNgheId)
+            ModelState.AddModelError(nameof(vm.ViTriTuyenDungId), "Vị trí tuyển dụng phải thuộc ngành nghề đã chọn.");
+
+        if (vm.MucLuongTu > vm.MucLuongDen)
+            ModelState.AddModelError(nameof(vm.MucLuongDen), "Mức lương đến phải lớn hơn hoặc bằng mức lương từ.");
+
+        if (vm.MaCT is not null && await db.ChiTietTuyenDungs.AnyAsync(c => c.Id != vm.Id && c.MaCT == vm.MaCT))
+            ModelState.AddModelError(nameof(vm.MaCT), "Mã chi tiết đã tồn tại.");
+
         if (!ModelState.IsValid)
         {
             await NapDuLieuForm(vm);
@@ -170,24 +193,30 @@ public class HoSoTuyenDungController(AppDbContext db) : Controller
         else
         {
             var tonTai = await db.ChiTietTuyenDungs
-                .Include(c => c.KienThucs).Include(c => c.KyNangs).Include(c => c.ChungChis)
-                .FirstOrDefaultAsync(c => c.Id == vm.Id);
-            if (tonTai is null) return NotFound();
+                    .FirstOrDefaultAsync(c => c.Id == vm.Id);
+            if (tonTai is null || tonTai.HoSoTuyenDungId != vm.HoSoTuyenDungId) return NotFound();
             ct = tonTai;
         }
 
         ct.NganhNgheId = vm.NganhNgheId;
         ct.ViTriTuyenDungId = vm.ViTriTuyenDungId;
-        ct.BangCapId = vm.BangCapId;
         ct.SoLuong = vm.SoLuong;
         ct.MucLuong = vm.MucLuong;
         ct.MoTaCongViec = vm.MoTaCongViec;
-        ct.KienThucs = await db.KienThucs.Where(x => vm.KienThucIds.Contains(x.Id)).ToListAsync();
-        ct.KyNangs = await db.KyNangs.Where(x => vm.KyNangIds.Contains(x.Id)).ToListAsync();
-        ct.ChungChis = await db.ChungChis.Where(x => vm.ChungChiIds.Contains(x.Id)).ToListAsync();
+        ct.MaCT = vm.MaCT;
+        ct.MucLuongTu = vm.MucLuongTu;
+        ct.MucLuongDen = vm.MucLuongDen;
+        ct.HanNop = vm.HanNop;
+        ct.HinhThucLamViec = vm.HinhThucLamViec;
+        ct.KinhNghiemToiThieu = vm.KinhNghiemToiThieu;
+        ct.QuyenLoi = vm.QuyenLoi;
+        ct.TrangThai = vm.TrangThai;
 
         await db.SaveChangesAsync();
         TempData["ThanhCong"] = vm.Id == 0 ? "Đã thêm vị trí tuyển dụng." : "Đã cập nhật vị trí tuyển dụng.";
+        if (vm.Id == 0)
+            return RedirectToAction("Edit", "YeuCauTuyenDung", new { id = ct.Id });
+
         return RedirectToAction(nameof(Details), new { id = ct.HoSoTuyenDungId });
     }
 
@@ -218,6 +247,11 @@ public class HoSoTuyenDungController(AppDbContext db) : Controller
             ModelState.AddModelError(nameof(HoSoTuyenDung.DoanhNghiepId),
                 "Doanh nghiệp không ở trạng thái đang hoạt động – không thể tiếp nhận hồ sơ.");
 
+        if (dn is null)
+            ModelState.AddModelError(nameof(model.DoanhNghiepId), "Doanh nghiệp không tồn tại.");
+        if (model.NgayDuyet < model.NgayTiepNhan)
+            ModelState.AddModelError(nameof(model.NgayDuyet), "Ngày duyệt phải từ ngày gửi trở đi.");
+
         if (model.HanNopHoSo.HasValue && model.HanNopHoSo < model.NgayTiepNhan)
             ModelState.AddModelError(nameof(HoSoTuyenDung.HanNopHoSo), "Hạn nộp phải sau ngày tiếp nhận.");
     }
@@ -241,10 +275,6 @@ public class HoSoTuyenDungController(AppDbContext db) : Controller
 
         vm.DsNganhNghe = await DanhSachChon(db.NganhNghes);
         vm.DsViTri = await DanhSachChon(db.ViTriTuyenDungs);
-        vm.DsBangCap = await DanhSachChon(db.BangCaps);
-        vm.DsKienThuc = await DanhSachChon(db.KienThucs);
-        vm.DsKyNang = await DanhSachChon(db.KyNangs);
-        vm.DsChungChi = await DanhSachChon(db.ChungChis);
     }
 
     private static async Task<List<SelectListItem>> DanhSachChon<T>(IQueryable<T> nguon) where T : DanhMucBase

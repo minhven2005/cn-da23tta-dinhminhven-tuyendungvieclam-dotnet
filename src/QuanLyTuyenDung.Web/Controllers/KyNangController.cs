@@ -7,5 +7,5 @@ namespace QuanLyTuyenDung.Web.Controllers;
 public class KyNangController(AppDbContext db) : DanhMucController<KyNang>(db)
 {
     protected override string TieuDe => "Yêu cầu kỹ năng";
-    protected override string BieuTuong => "bi-lightning";
+    protected override string BieuTuong => "fa-bolt";
 }

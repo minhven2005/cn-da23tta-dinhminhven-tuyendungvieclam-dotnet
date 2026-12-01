@@ -19,9 +19,6 @@ public class ChiTietTuyenDungFormViewModel
     [Range(1, int.MaxValue, ErrorMessage = "Vui lòng chọn vị trí")]
     public int ViTriTuyenDungId { get; set; }
 
-    [Display(Name = "Bằng cấp tối thiểu")]
-    public int? BangCapId { get; set; }
-
     [Display(Name = "Số lượng")]
     [Range(1, 10000, ErrorMessage = "Số lượng từ 1 đến 10000")]
     public int SoLuong { get; set; } = 1;
@@ -31,18 +28,19 @@ public class ChiTietTuyenDungFormViewModel
     public string? MucLuong { get; set; }
 
     [Display(Name = "Mô tả công việc")]
-    [StringLength(2000)]
     public string? MoTaCongViec { get; set; }
 
-    public List<int> KienThucIds { get; set; } = [];
-    public List<int> KyNangIds { get; set; } = [];
-    public List<int> ChungChiIds { get; set; } = [];
+    [StringLength(50)] public string? MaCT { get; set; }
+    [Range(0, 9999999999999999d)] public decimal? MucLuongTu { get; set; }
+    [Range(0, 9999999999999999d)] public decimal? MucLuongDen { get; set; }
+    public DateTime? HanNop { get; set; }
+    [StringLength(50)] public string? HinhThucLamViec { get; set; }
+    [Range(0, int.MaxValue)] public int? KinhNghiemToiThieu { get; set; }
+    public string? QuyenLoi { get; set; }
+    [StringLength(50)] public string? TrangThai { get; set; }
+
 
     // Dữ liệu cho các ô chọn trên form
     public IEnumerable<SelectListItem> DsNganhNghe { get; set; } = [];
     public IEnumerable<SelectListItem> DsViTri { get; set; } = [];
-    public IEnumerable<SelectListItem> DsBangCap { get; set; } = [];
-    public IEnumerable<SelectListItem> DsKienThuc { get; set; } = [];
-    public IEnumerable<SelectListItem> DsKyNang { get; set; } = [];
-    public IEnumerable<SelectListItem> DsChungChi { get; set; } = [];
 }

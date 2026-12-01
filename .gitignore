@@ -45,3 +45,6 @@ appsettings.Local.json
 Thumbs.db
 [Dd]esktop.ini
 .DS_Store
+
+# Kế hoạch làm việc cá nhân
+/KE_HOACH_CAI_THIEN.md

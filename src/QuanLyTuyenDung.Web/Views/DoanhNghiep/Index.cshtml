@@ -9,7 +9,7 @@
 <div class="the">
     <form method="get" class="bo-loc">
         <div class="tim-kiem flex-grow-1">
-            <i class="bi bi-search"></i>
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
             <input type="search" name="tuKhoa" value="@ViewData["TuKhoa"]" class="form-control" placeholder="Tên, tỉnh/thành, người liên hệ..." />
         </div>
         <input type="text" name="maSoThue" value="@ViewData["MaSoThue"]" class="form-control w-auto" placeholder="Tra cứu mã số thuế" />
@@ -24,7 +24,7 @@
             <option value="moi" selected="@(sapXep == "moi")">Sắp xếp: Mới thêm</option>
         </select>
         <button type="submit" class="btn btn-outline-primary">Lọc</button>
-        <a asp-action="Create" class="btn btn-primary ms-lg-auto"><i class="bi bi-plus-lg me-1"></i>Thêm doanh nghiệp</a>
+        <a asp-action="Create" class="btn btn-primary ms-lg-auto"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Thêm doanh nghiệp</a>
     </form>
 
     <div class="table-responsive">
@@ -56,11 +56,11 @@
                         <td class="text-center">@d.HoSoTuyenDungs.Count</td>
                         <td><span class="@BadgeHelper.Css(d.TinhTrang)">@d.TinhTrang.TenHienThi()</span></td>
                         <td class="text-end text-nowrap">
-                            <a asp-action="Details" asp-route-id="@d.Id" class="btn btn-icon" title="Chi tiết"><i class="bi bi-eye"></i></a>
-                            <a asp-action="Edit" asp-route-id="@d.Id" class="btn btn-icon" title="Sửa"><i class="bi bi-pencil"></i></a>
+                            <a asp-action="Details" asp-route-id="@d.Id" class="btn btn-icon" title="Chi tiết" aria-label="Chi tiết"><i class="fa-solid fa-eye" aria-hidden="true"></i></a>
+                            <a asp-action="Edit" asp-route-id="@d.Id" class="btn btn-icon" title="Sửa" aria-label="Sửa"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>
                             <form asp-action="Delete" asp-route-id="@d.Id" method="post" class="d-inline"
                                   data-xac-nhan="Xóa doanh nghiệp &quot;@d.TenDoanhNghiep&quot;?">
-                                <button type="submit" class="btn btn-icon text-danger" title="Xóa"><i class="bi bi-trash"></i></button>
+                                <button type="submit" class="btn btn-icon text-danger" title="Xóa" aria-label="Xóa"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
                             </form>
                         </td>
                     </tr>
