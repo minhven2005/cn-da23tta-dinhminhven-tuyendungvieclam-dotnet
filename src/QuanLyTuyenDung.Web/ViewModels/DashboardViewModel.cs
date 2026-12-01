@@ -10,6 +10,7 @@ public class DashboardViewModel
     public int SoViTriTrongNam { get; set; }
     public int TongNhuCauTrongNam { get; set; }
     public int SoHoSoChoDuyet { get; set; }
+    public List<HoSoTuyenDung> HoSoChoDuyet { get; set; } = [];
     public List<HoSoTuyenDung> HoSoMoiNhat { get; set; } = [];
     public List<ThongKeThangItem> TheoThang { get; set; } = [];
 }

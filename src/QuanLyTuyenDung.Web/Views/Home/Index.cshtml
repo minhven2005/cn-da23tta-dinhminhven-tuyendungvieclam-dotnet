@@ -4,7 +4,48 @@
     ViewData["MoTa"] = $"Tình hình tiếp nhận hồ sơ tuyển dụng năm {DateTime.Today.Year}";
 }
 
-<div class="o-so-lieu">
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <a asp-controller="HoSoTuyenDung" asp-action="Create" class="btn btn-primary"><i class="fa-solid fa-folder-plus me-1" aria-hidden="true"></i>Tiếp nhận hồ sơ</a>
+    <a asp-controller="DoanhNghiep" asp-action="Create" class="btn btn-outline-primary"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Thêm doanh nghiệp</a>
+    <a asp-controller="NganhNghe" asp-action="Index" class="btn btn-outline-secondary">Danh mục ngành nghề</a>
+</div>
+
+<div class="row g-3 mb-3">
+    <section class="col-xl-6" aria-labelledby="ho-so-cho-duyet">
+        <div class="the h-100">
+            <div class="the-tieude">
+                <h2 id="ho-so-cho-duyet">Hồ sơ chờ duyệt (@Model.SoHoSoChoDuyet)</h2>
+                <a asp-controller="HoSoTuyenDung" asp-action="Index" asp-route-trangThai="@((int)TrangThaiHoSo.MoiTiepNhan)" class="lien-ket">Xem danh sách chờ duyệt</a>
+            </div>
+            @if (Model.HoSoChoDuyet.Count == 0)
+            {
+                <p class="trong">Không có hồ sơ nào đang chờ duyệt.</p>
+            }
+            else
+            {
+                <partial name="_DanhSachHoSo" model="Model.HoSoChoDuyet" />
+            }
+        </div>
+    </section>
+    <section class="col-xl-6" aria-labelledby="ho-so-moi">
+        <div class="the h-100">
+            <div class="the-tieude">
+                <h2 id="ho-so-moi">Hồ sơ mới tiếp nhận</h2>
+                <a asp-controller="HoSoTuyenDung" asp-action="Index" class="lien-ket">Xem tất cả hồ sơ</a>
+            </div>
+            @if (Model.HoSoMoiNhat.Count == 0)
+            {
+                <p class="trong">Chưa có hồ sơ nào.</p>
+            }
+            else
+            {
+                <partial name="_DanhSachHoSo" model="Model.HoSoMoiNhat" />
+            }
+        </div>
+    </section>
+</div>
+
+<div class="o-so-lieu mb-3">
     <div class="the so-lieu">
         <span class="so-lieu-icon"><i class="fa-solid fa-building" aria-hidden="true"></i></span>
         <div>
@@ -18,7 +59,6 @@
         <div>
             <div class="so-lieu-nhan">Hồ sơ trong năm</div>
             <div class="so-lieu-so">@Model.SoHoSoTrongNam</div>
-            <div class="so-lieu-phu">@Model.SoHoSoChoDuyet hồ sơ mới chờ duyệt</div>
         </div>
     </div>
     <div class="the so-lieu">
@@ -39,47 +79,10 @@
     </div>
 </div>
 
-<div class="row g-3 mt-1">
-    <div class="col-xl-7">
-        <div class="the h-100">
-            <div class="the-tieude">
-                <h2>Số lượng cần tuyển theo tháng</h2>
-                <a asp-controller="ThongKe" asp-action="Index" class="lien-ket">Xem thống kê <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            </div>
-            <partial name="_BieuDoThang" model="Model.TheoThang" />
-        </div>
+<section class="the" aria-labelledby="nhu-cau-theo-thang">
+    <div class="the-tieude">
+        <h2 id="nhu-cau-theo-thang">Số lượng cần tuyển theo tháng</h2>
+        <a asp-controller="ThongKe" asp-action="Index" class="lien-ket">Xem thống kê <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </div>
-    <div class="col-xl-5">
-        <div class="the h-100">
-            <div class="the-tieude">
-                <h2>Hồ sơ mới tiếp nhận</h2>
-                <a asp-controller="HoSoTuyenDung" asp-action="Index" class="lien-ket">Tất cả <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            </div>
-            @if (Model.HoSoMoiNhat.Count == 0)
-            {
-                <p class="trong">Chưa có hồ sơ nào.</p>
-            }
-            <ul class="ds-gon">
-                @foreach (var h in Model.HoSoMoiNhat)
-                {
-                    <li>
-                        <a asp-controller="HoSoTuyenDung" asp-action="Details" asp-route-id="@h.Id">
-                            <strong>@h.MaHoSo</strong> · @h.DoanhNghiep?.TenDoanhNghiep
-                            <small>Đợt @h.DotTuyenDung/@h.Nam · tiếp nhận @h.NgayTiepNhan.ToString("dd/MM/yyyy")</small>
-                        </a>
-                        <span class="@BadgeHelper.Css(h.TrangThai)">@h.TrangThai.TenHienThi()</span>
-                    </li>
-                }
-            </ul>
-        </div>
-    </div>
-</div>
-
-<div class="the mt-3">
-    <div class="the-tieude"><h2>Thao tác nhanh</h2></div>
-    <div class="d-flex flex-wrap gap-2">
-        <a asp-controller="DoanhNghiep" asp-action="Create" class="btn btn-primary"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Thêm doanh nghiệp</a>
-        <a asp-controller="HoSoTuyenDung" asp-action="Create" class="btn btn-outline-primary"><i class="fa-solid fa-folder-plus me-1" aria-hidden="true"></i>Tiếp nhận hồ sơ</a>
-        <a asp-controller="NganhNghe" asp-action="Index" class="btn btn-outline-secondary"><i class="fa-solid fa-list-ul me-1" aria-hidden="true"></i>Danh mục ngành nghề</a>
-    </div>
-</div>
+    <partial name="_BieuDoThang" model="Model.TheoThang" />
+</section>

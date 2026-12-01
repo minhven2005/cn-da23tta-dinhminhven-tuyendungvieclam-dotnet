@@ -132,7 +132,7 @@ code { color: var(--chu-phu); background: var(--be-mat-phu); padding: 1px 6px; b
 .trong { color: var(--chu-mo); text-align: center; padding: 24px 0; margin: 0; }
 
 /* Ô số liệu tổng quan */
-.o-so-lieu { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.o-so-lieu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; }
 .so-lieu { display: flex; gap: 16px; align-items: flex-start; }
 .so-lieu-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--mau-chinh-nhat); color: var(--mau-chinh); display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
 .so-lieu-nhan { color: var(--chu-phu); font-size: .85rem; }
@@ -194,9 +194,9 @@ code { color: var(--chu-phu); background: var(--be-mat-phu); padding: 1px 6px; b
 .the-nho { display: inline-block; background: #f1f4f9; border-radius: 6px; padding: 2px 8px; margin: 2px 4px 2px 0; }
 
 .ds-gon { list-style: none; padding: 0; margin: 0; }
-.ds-gon li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--vien); }
+.ds-gon li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 10px 0; border-bottom: 1px solid var(--vien); }
 .ds-gon li:last-child { border-bottom: 0; }
-.ds-gon a { color: var(--chu); }
+.ds-gon a { flex: 1 1 12rem; min-width: 0; color: var(--chu); overflow-wrap: anywhere; }
 .ds-gon small { display: block; color: var(--chu-mo); }
 
 /* ===== Biểu đồ cột theo tháng (một chuỗi số liệu) ===== */
@@ -274,11 +274,14 @@ code { color: var(--chu-phu); background: var(--be-mat-phu); padding: 1px 6px; b
     padding: clamp(28px, 5vw, 80px);
 }
 .dang-nhap-gioi-thieu { background: #242e59; color: var(--sidebar-chu); }
-.dang-nhap-gioi-thieu h1 { color: #fff; font-size: 1.6rem; font-weight: 700; margin: 20px 0 12px; }
+.dang-nhap-gioi-thieu h2 { color: #fff; font-size: 1.6rem; font-weight: 700; margin: 20px 0 12px; }
 .dang-nhap-gioi-thieu ul { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
 .dang-nhap-gioi-thieu li i { color: var(--sidebar-dau-muc); margin-right: 8px; }
 .dang-nhap-form { grid-template-columns: minmax(0, 28rem); background: #edf1f6; }
-.dang-nhap-form h2 { font-weight: 700; font-size: 1.5rem; margin-bottom: 4px; }
+.dang-nhap-form h1 { font-weight: 700; font-size: 1.65rem; margin-bottom: 4px; }
+.dang-nhap-ten-he-thong { color: var(--mau-chinh-dam); font-weight: 600; margin-bottom: 12px; }
+.dang-nhap-form .validation-summary-errors ul { margin-bottom: 0; }
+.dang-nhap-form .validation-summary-errors:focus { outline: 2px solid var(--tieu-diem); outline-offset: 2px; }
 @media (max-width: 767.98px) {
     .dang-nhap { grid-template-columns: 1fr; width: min(100%, 32rem); min-height: 0; }
     .dang-nhap-gioi-thieu { display: none; }

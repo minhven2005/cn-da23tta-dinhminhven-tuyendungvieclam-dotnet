@@ -55,6 +55,10 @@ public class ThongKeService(AppDbContext db) : IThongKeService
     {
         var nam = DateTime.Today.Year;
         var trongNam = (await LayHoSoAsync()).Where(h => h.NgayTiepNhan.Year == nam).ToList();
+        var hoSoMoiNhat = db.HoSoTuyenDungs.AsNoTracking()
+            .Include(h => h.DoanhNghiep)
+            .OrderByDescending(h => h.NgayTiepNhan).ThenByDescending(h => h.Id);
+        var choDuyet = db.HoSoTuyenDungs.Where(h => h.TrangThai == TrangThaiHoSo.MoiTiepNhan);
 
         return new DashboardViewModel
         {
@@ -63,9 +67,10 @@ public class ThongKeService(AppDbContext db) : IThongKeService
             SoHoSoTrongNam = trongNam.Count,
             SoViTriTrongNam = trongNam.Sum(h => h.ChiTiets.Count),
             TongNhuCauTrongNam = trongNam.Sum(h => h.ChiTiets.Sum(c => c.SoLuong)),
-            SoHoSoChoDuyet = await db.HoSoTuyenDungs.CountAsync(h => h.TrangThai == TrangThaiHoSo.MoiTiepNhan),
-            HoSoMoiNhat = await db.HoSoTuyenDungs.Include(h => h.DoanhNghiep)
-                .OrderByDescending(h => h.NgayTiepNhan).Take(5).AsNoTracking().ToListAsync(),
+            SoHoSoChoDuyet = await choDuyet.CountAsync(),
+            HoSoChoDuyet = await hoSoMoiNhat.Where(h => h.TrangThai == TrangThaiHoSo.MoiTiepNhan)
+                .Take(5).ToListAsync(),
+            HoSoMoiNhat = await hoSoMoiNhat.Take(5).ToListAsync(),
             TheoThang = TheoThang(trongNam)
         };
     }

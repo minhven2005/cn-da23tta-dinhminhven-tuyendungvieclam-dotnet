@@ -2,12 +2,18 @@
 @{
     ViewData["Title"] = "Đăng nhập";
     Layout = "_AuthLayout";
+    var coLoiDangNhap = ViewData.ModelState.TryGetValue(string.Empty, out var loiDangNhap)
+        && loiDangNhap.Errors.Count > 0;
+    var loiMatKhau = ViewData.ModelState.TryGetValue(nameof(Model.MatKhau), out var matKhau)
+        && matKhau.Errors.Count > 0;
+    var loiTenDangNhap = ViewData.ModelState.TryGetValue(nameof(Model.TenDangNhap), out var tenDangNhap)
+        && tenDangNhap.Errors.Count > 0;
 }
 
-<div class="dang-nhap">
+<main class="dang-nhap" aria-labelledby="dang-nhap-tieu-de">
     <div class="dang-nhap-gioi-thieu">
         <span class="logo-icon lon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
-        <h1>Quản lý doanh nghiệp tuyển dụng</h1>
+        <h2>Quản lý doanh nghiệp tuyển dụng</h2>
         <p>Hệ thống tiếp nhận hồ sơ, quản lý doanh nghiệp, danh mục yêu cầu và thống kê tuyển dụng
            dành cho cán bộ Trung tâm Dịch vụ việc làm.</p>
         <ul>
@@ -18,28 +24,34 @@
     </div>
 
     <div class="dang-nhap-form">
-        <h2>Đăng nhập</h2>
-        <p class="text-muted">Dành cho cán bộ trung tâm</p>
+        <p class="dang-nhap-ten-he-thong d-md-none">Quản lý doanh nghiệp tuyển dụng</p>
+        <h1 id="dang-nhap-tieu-de">Đăng nhập</h1>
+        <p class="text-muted">Dành cho cán bộ Trung tâm Dịch vụ việc làm</p>
 
         <form asp-action="Login" method="post">
             <input type="hidden" asp-for="ReturnUrl" />
-            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+            @if (coLoiDangNhap)
+            {
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert" tabindex="-1" autofocus></div>
+            }
 
             <div class="mb-3">
                 <label asp-for="TenDangNhap" class="form-label"></label>
                 <div class="input-group">
                     <span class="input-group-text"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
-                    <input asp-for="TenDangNhap" class="form-control" autofocus autocomplete="username" />
+                    <input asp-for="TenDangNhap" class="form-control" autofocus="@(!coLoiDangNhap && (!loiMatKhau || loiTenDangNhap))"
+                           autocomplete="username" aria-describedby="dang-nhap-loi-ten" />
                 </div>
-                <span asp-validation-for="TenDangNhap" class="text-danger small"></span>
+                <span asp-validation-for="TenDangNhap" id="dang-nhap-loi-ten" class="text-danger small"></span>
             </div>
             <div class="mb-3">
                 <label asp-for="MatKhau" class="form-label"></label>
                 <div class="input-group">
                     <span class="input-group-text"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
-                    <input asp-for="MatKhau" class="form-control" autocomplete="current-password" />
+                    <input asp-for="MatKhau" class="form-control" autofocus="@(!coLoiDangNhap && !loiTenDangNhap && loiMatKhau)"
+                           autocomplete="current-password" aria-describedby="dang-nhap-loi-mat-khau" />
                 </div>
-                <span asp-validation-for="MatKhau" class="text-danger small"></span>
+                <span asp-validation-for="MatKhau" id="dang-nhap-loi-mat-khau" class="text-danger small"></span>
             </div>
             <div class="form-check mb-4">
                 <input asp-for="GhiNho" class="form-check-input" />
@@ -48,7 +60,7 @@
             <button type="submit" class="btn btn-primary w-100 py-2">Đăng nhập</button>
         </form>
     </div>
-</div>
+</main>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

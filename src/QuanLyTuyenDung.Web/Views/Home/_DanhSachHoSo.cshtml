@@ -1,0 +1,20 @@
+@model IReadOnlyList<HoSoTuyenDung>
+
+<ul class="ds-gon">
+    @foreach (var hoSo in Model)
+    {
+        <li>
+            <a asp-controller="HoSoTuyenDung" asp-action="Details" asp-route-id="@hoSo.Id">
+                <strong>@hoSo.MaHoSo</strong> · @(hoSo.TieuDeHS ?? hoSo.DoanhNghiep?.TenDoanhNghiep)
+                <small>
+                    @if (!string.IsNullOrWhiteSpace(hoSo.TieuDeHS))
+                    {
+                        <span>@hoSo.DoanhNghiep?.TenDoanhNghiep · </span>
+                    }
+                    <span>Đợt @hoSo.DotTuyenDung/@hoSo.Nam · @hoSo.NgayTiepNhan.ToString("dd/MM/yyyy")</span>
+                </small>
+            </a>
+            <span class="@BadgeHelper.Css(hoSo.TrangThai)">@hoSo.TrangThai.TenHienThi()</span>
+        </li>
+    }
+</ul>
